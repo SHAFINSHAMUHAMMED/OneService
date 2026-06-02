@@ -588,6 +588,7 @@ img {
   }
 
   .header-actions {
+    display: none;
     justify-content: center;
   }
 }
