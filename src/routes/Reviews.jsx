@@ -28,17 +28,37 @@ const gallery = [
 function Reviews() {
   return (
     <div className="page-shell reviews-page">
-      <section className="section-panel reviews-hero">
+      <motion.section
+        className="section-panel reviews-hero"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.65, ease: 'easeOut' }}
+      >
         <div className="section-heading2 section-heading">
           <p className="eyebrow">Customer Reviews</p>
           <h2>Trusted by homeowners across Malappuram.</h2>
           <p>Read what our customers say about our appliance service, repair and maintenance.</p>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="section-panel reviews-grid">
-        {reviews.map((review) => (
-          <motion.div key={review.name} className="review-card" whileHover={{ y: -6 }}>
+      <motion.section
+        className="section-panel reviews-grid"
+        initial={{ opacity: 0, y: 32 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.65, ease: 'easeOut' }}
+      >
+        {reviews.map((review, index) => (
+          <motion.div
+            key={review.name}
+            className="review-card"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, delay: index * 0.1 }}
+            whileHover={{ y: -6 }}
+          >
             <div className="review-header">
               <strong>{review.name}</strong>
               <span>{'★'.repeat(review.rating)}</span>
@@ -46,9 +66,15 @@ function Reviews() {
             <p>{review.feedback}</p>
           </motion.div>
         ))}
-      </section>
+      </motion.section>
 
-      <section className="section-panel gallery-panel">
+      <motion.section
+        className="section-panel gallery-panel"
+        initial={{ opacity: 0, y: 32 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.65, ease: 'easeOut' }}
+      >
         <div className="section-heading">
           <p className="eyebrow">Work Gallery</p>
           <h2>Real appliance work captured from customer visits.</h2>
@@ -61,7 +87,7 @@ function Reviews() {
             </motion.div>
           ))}
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

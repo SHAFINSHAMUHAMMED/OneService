@@ -105,7 +105,14 @@ function Home() {
         </motion.div>
       </section>
 
-      <section id="about" className="section-panel about-panel">
+      <motion.section
+        id="about"
+        className="section-panel about-panel"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.65, ease: 'easeOut' }}
+      >
         <motion.div className="section-heading" initial={{ y: 20, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }}>
           <p className="eyebrow">About Us</p>
           <h2>OneService delivers appliance peace of mind.</h2>
@@ -122,17 +129,31 @@ function Home() {
             </ul>
           </div>
           <div className="about-highlights">
-            {serviceCards.map((card) => (
-              <motion.div key={card.title} className="highlight-card" whileHover={{ y: -6, scale: 1.01 }}>
+            {serviceCards.map((card, index) => (
+              <motion.div
+                key={card.title}
+                className="highlight-card"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ y: -6, scale: 1.01 }}
+              >
                 <h3>{card.title}</h3>
                 <p>{card.description}</p>
               </motion.div>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="section-panel locations-panel">
+      <motion.section
+        className="section-panel locations-panel"
+        initial={{ opacity: 0, y: 32 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.65, ease: 'easeOut' }}
+      >
         <div className="section-heading">
           <p className="eyebrow">Service Area</p>
           <h2>We cover your nearby town.</h2>
@@ -144,9 +165,16 @@ function Home() {
             </div>
           ))}
         </div>
-      </section>
+      </motion.section>
 
-      <section id="contact" className="section-panel contact-panel">
+      <motion.section
+        id="contact"
+        className="section-panel contact-panel"
+        initial={{ opacity: 0, y: 32 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.65, ease: 'easeOut' }}
+      >
         <div className="section-heading">
           <p className="eyebrow">Contact Us</p>
           <h2>Book appliance service with a click.</h2>
@@ -187,10 +215,9 @@ function Home() {
               Send Request
             </button>
             {status && <p className="form-status">{status}</p>}
-            <p className="webhook-note">Webhook endpoint is currently a placeholder. Replace with your actual backend URL.</p>
           </form>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }
