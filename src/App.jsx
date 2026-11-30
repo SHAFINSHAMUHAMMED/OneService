@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Home from './routes/Home';
@@ -5,6 +6,15 @@ import Reviews from './routes/Reviews';
 
 function App() {
   const location = useLocation();
+
+  useEffect(() => {
+    const isReviews = location.pathname.startsWith('/reviews');
+    document.title = isReviews
+      ? 'Customer Reviews | OneService Appliance Repair Malappuram'
+      : 'AC, Refrigerator & Washing Machine Repair in Malappuram | OneService';
+    const url = 'https://one-service-blond.vercel.app' + (isReviews ? '/reviews' : '/');
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+  }, [location.pathname]);
 
   return (
     <>

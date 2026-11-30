@@ -67,10 +67,10 @@ function Home() {
             OneService | Trusted Appliance Experts
           </motion.p>
           <motion.h1 initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.55 }}>
-            Fast, reliable service for AC, refrigerator and washing machine units.
+            AC, Refrigerator &amp; Washing Machine Repair in Malappuram
           </motion.h1>
           <motion.p initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.65 }} className="hero-text">
-            OneService brings friendly technicians to your doorstep for AC, refrigerator and washing machine repair, maintenance, cleaning and installation across Malappuram.
+            OneService brings friendly technicians to your doorstep for AC, refrigerator and washing machine repair, maintenance, cleaning and installation in Wandoor, Manjeri, Nilambur and across Malappuram district.
           </motion.p>
           <div className="hero-actions">
             <a className="btn btn-primary btn-lg" href="tel:+919645791990">
