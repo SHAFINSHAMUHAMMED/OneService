@@ -11,10 +11,10 @@ function App() {
       <header className="site-header">
         <div className="brand">
           <img src="/logo.png" alt="OneService logo" className="brand-logo" />
-          <div>
+          {/* <div>
             <p className="brand-title">OneService</p>
-            {/* <p className="brand-tag">AC Service Professionals</p> */}
-          </div>
+            <p className="brand-tag">AC Service Professionals</p>
+          </div> */}
         </div>
 
         <nav className="main-nav">
