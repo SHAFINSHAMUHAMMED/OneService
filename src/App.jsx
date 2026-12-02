@@ -29,6 +29,7 @@ function App() {
 
         <nav className="main-nav">
           <a href="/#home">Home</a>
+          <a href="/#services">Services</a>
           <a href="/#about">About Us</a>
           <a href="/#contact">Contact</a>
           <Link to="/reviews">Reviews</Link>

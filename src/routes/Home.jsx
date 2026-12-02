@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { reviews, gallery } from '../data';
 
 const locations = [
   'Manjeri',
@@ -15,10 +17,34 @@ const locations = [
   'Areekode',
 ];
 
-const serviceCards = [
-  { title: 'AC Repair', description: 'Fast diagnosis and precision repair for all AC brands.' },
-  { title: 'Refrigerator Service', description: 'Cooling system checks, gas refill and fridge maintenance.' },
-  { title: 'Washing Machine Care', description: 'Spin, wash and drain repairs with careful appliance handling.' },
+const services = [
+  {
+    id: 'ac',
+    title: 'AC Repair & Service',
+    intro: 'Split and window ACs of all major brands, repaired and serviced at your home.',
+    problems: ['AC not cooling / gas refill', 'Water leakage', 'Deep cleaning (jet wash)', 'Noise or bad smell', 'Installation & uninstallation'],
+    wa: 'Hi OneService, I need AC service.',
+  },
+  {
+    id: 'fridge',
+    title: 'Refrigerator Repair',
+    intro: 'Single door, double door and inverter fridges diagnosed and fixed on the spot.',
+    problems: ['Not cooling / freezer issues', 'Gas charging', 'Water leakage or ice buildup', 'Compressor & thermostat', 'Strange noise'],
+    wa: 'Hi OneService, I need refrigerator repair.',
+  },
+  {
+    id: 'washing',
+    title: 'Washing Machine Repair',
+    intro: 'Front load, top load and semi-automatic machines repaired with careful handling.',
+    problems: ['Not spinning or draining', 'Water not filling', 'Error codes & PCB faults', 'Drum noise & vibration', 'Door or lock problems'],
+    wa: 'Hi OneService, I need washing machine repair.',
+  },
+];
+
+const whyUs = [
+  { title: 'Transparent pricing', text: 'You know the charge before any work begins. No surprise bills.' },
+  { title: 'Doorstep service', text: 'Technicians come to your home or workplace across Malappuram district.' },
+  { title: 'Careful & clean', text: 'We handle your home and appliances with care, and clean up after the job.' },
 ];
 
 function Home() {
@@ -43,7 +69,6 @@ function Home() {
         body: JSON.stringify({
           source: 'OneService Contact Form',
           ...form,
-          phone: '+919645791990',
         }),
       });
 
@@ -106,6 +131,49 @@ function Home() {
       </section>
 
       <motion.section
+        id="services"
+        className="section-panel"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.65, ease: 'easeOut' }}
+      >
+        <div className="section-heading">
+          <p className="eyebrow">Our Services</p>
+          <h2>Home appliance repair you can book in one call.</h2>
+        </div>
+        <div className="services-grid">
+          {services.map((service, index) => (
+            <motion.article
+              key={service.id}
+              className="service-card"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              whileHover={{ y: -6 }}
+            >
+              <h3>{service.title}</h3>
+              <p>{service.intro}</p>
+              <ul>
+                {service.problems.map((problem) => (
+                  <li key={problem}>{problem}</li>
+                ))}
+              </ul>
+              <a
+                className="btn btn-secondary service-cta"
+                href={`https://wa.me/919645791990?text=${encodeURIComponent(service.wa)}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Book on WhatsApp
+              </a>
+            </motion.article>
+          ))}
+        </div>
+      </motion.section>
+
+      <motion.section
         id="about"
         className="section-panel about-panel"
         initial={{ opacity: 0, y: 30 }}
@@ -113,37 +181,55 @@ function Home() {
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.65, ease: 'easeOut' }}
       >
-        <motion.div className="section-heading" initial={{ y: 20, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }}>
+        <div className="section-heading">
           <p className="eyebrow">About Us</p>
           <h2>OneService delivers appliance peace of mind.</h2>
-        </motion.div>
-        <div className="about-grid">
-          <div className="about-copy">
-            <p>
-              We are a professional appliance service business dedicated to quality, reliability and clean home comfort. Our technicians are trained for AC, refrigerator and washing machine repair, deep cleaning, gas top-up, installation, and preventive maintenance.
-            </p>
-            <ul>
-              <li>Transparent pricing with no surprise charges.</li>
-              <li>Mobile support across Malappuram district.</li>
-              <li>Careful handling of every home and workplace.</li>
-            </ul>
-          </div>
-          <div className="about-highlights">
-            {serviceCards.map((card, index) => (
-              <motion.div
-                key={card.title}
-                className="highlight-card"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -6, scale: 1.01 }}
-              >
-                <h3>{card.title}</h3>
-                <p>{card.description}</p>
-              </motion.div>
-            ))}
-          </div>
+          <p>
+            We are a professional appliance service business dedicated to quality, reliability and clean home comfort. Our technicians are trained for AC, refrigerator and washing machine repair, deep cleaning, gas top-up, installation, and preventive maintenance.
+          </p>
+        </div>
+        <div className="why-grid">
+          {whyUs.map((item) => (
+            <div key={item.title} className="why-card">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </motion.section>
+
+      <motion.section
+        id="reviews"
+        className="section-panel"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.65, ease: 'easeOut' }}
+      >
+        <div className="section-heading">
+          <p className="eyebrow">Customer Reviews</p>
+          <h2>Trusted by homeowners across Malappuram.</h2>
+        </div>
+        <div className="home-reviews">
+          {reviews.map((review) => (
+            <div key={review.name} className="review-card">
+              <div className="review-header">
+                <strong>{review.name}</strong>
+                <span aria-label={`${review.rating} out of 5 stars`}>{'★'.repeat(review.rating)}</span>
+              </div>
+              <p>{review.feedback}</p>
+            </div>
+          ))}
+        </div>
+        <div className="home-gallery">
+          {gallery.map((src, index) => (
+            <img key={src} src={src} loading="lazy" alt={`OneService appliance repair work in Malappuram, photo ${index + 1}`} />
+          ))}
+        </div>
+        <div className="section-more">
+          <Link to="/reviews" className="btn btn-secondary">
+            See all reviews & work
+          </Link>
         </div>
       </motion.section>
 
@@ -156,7 +242,7 @@ function Home() {
       >
         <div className="section-heading">
           <p className="eyebrow">Service Area</p>
-          <h2>We cover your nearby town.</h2>
+          <h2>AC, fridge & washing machine repair across Malappuram district.</h2>
         </div>
         <div className="locations-grid">
           {locations.map((location) => (

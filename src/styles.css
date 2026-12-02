@@ -58,7 +58,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 16px 22px;
+  padding: 10px max(22px, calc((100% - 1180px) / 2 + 22px));
 }
 
 .brand {
@@ -68,9 +68,9 @@ img {
 }
 
 .brand-logo {
-  width: 110px;
-  height: 110px;
-  margin-left: 100px;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
 }
 
 .main-nav {
@@ -554,12 +554,6 @@ img {
 }
 
 @media (max-width: 900px) {
-    .site-header {
-        justify-content: center;
-    }
-    .brand-logo {
-        margin-left: 0;
-    }
   .hero-section,
   .about-grid,
   .contact-grid {
@@ -572,23 +566,201 @@ img {
 }
 
 @media (max-width: 700px) {
-  .hero-stats {
-    grid-template-columns: 1fr;
-  }
-
   .hero-card,
   .hero-preview,
   .section-panel {
     border-radius: 20px;
   }
 
-  .site-header {
-    justify-content: center;
-    text-align: center;
+}
+
+/* Services */
+.services-grid {
+  margin-top: 28px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  background: linear-gradient(180deg, rgba(58, 116, 212, 0.06), #fff 60%);
+  border: 1px solid rgba(15, 31, 56, 0.08);
+  border-top: 4px solid #2f7ed1;
+  border-radius: 22px;
+}
+
+.service-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  color: var(--blue-dark);
+}
+
+.service-card p {
+  margin: 0 0 14px;
+  color: #4a5b7a;
+  line-height: 1.7;
+}
+
+.service-card ul {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  color: #20314a;
+  flex: 1;
+}
+
+.service-card li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 9px;
+  font-size: 0.95rem;
+}
+
+.service-card li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #1f9d55;
+  font-weight: 800;
+}
+
+.service-cta {
+  width: 100%;
+}
+
+/* About: why us */
+.why-grid {
+  margin-top: 28px;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.why-card {
+  padding: 22px;
+  background: rgba(15, 72, 139, 0.05);
+  border: 1px solid rgba(15, 31, 56, 0.08);
+  border-radius: 20px;
+}
+
+.why-card h3 {
+  margin: 0 0 8px;
+  color: var(--blue-dark);
+}
+
+.why-card p {
+  margin: 0;
+  color: #4a5b7a;
+  line-height: 1.7;
+}
+
+/* Home: reviews + gallery */
+.home-reviews {
+  margin-top: 28px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.home-reviews .review-header span {
+  color: #f5a623;
+}
+
+.home-gallery {
+  margin-top: 24px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.home-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid rgba(15, 31, 56, 0.08);
+}
+
+.section-more {
+  margin-top: 26px;
+  text-align: center;
+}
+
+/* Mobile polish */
+@media (max-width: 700px) {
+  html {
+    scroll-padding-top: 120px;
   }
 
-  .header-actions {
+  .site-header {
+    padding: 8px 16px !important;
+    gap: 6px 12px;
+    justify-content: space-between;
+  }
+
+  .brand-logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .header-actions .btn-secondary {
     display: none;
-    justify-content: center;
+  }
+
+  .header-actions .btn {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+
+  .header-actions .button-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+
+  .page-shell {
+    padding: 8px 16px 56px;
+  }
+
+  .hero-section {
+    margin-top: 12px;
+  }
+
+  .hero-section h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-stats {
+    gap: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero-stats div {
+    padding: 12px 6px;
+    border-radius: 14px;
+    font-size: 0.78rem;
+  }
+
+  .hero-stats strong {
+    font-size: 1.2rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .section-panel {
+    margin-top: 36px;
+    padding: 26px 18px;
   }
 }
